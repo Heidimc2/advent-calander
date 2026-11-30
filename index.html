@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>For My Gorgeous Girl</title>
+<title>Noël à Paris</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{ --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433; }
+:root{ --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433; --warm:#8a5a1a; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100vh;height:100dvh;display:flex;flex-direction:column;font-family:'Nunito',sans-serif;color:var(--ink);background:#f3ede3;
@@ -31,20 +31,20 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
   box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),0 6px 14px rgba(30,25,60,.3);transition:transform .2s}
 .door:hover{transform:translateY(-3px)}
 .door.locked{opacity:.85}
-.door.opened{background:var(--glow);text-shadow:none;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 18px rgba(227,150,40,.55),0 0 18px rgba(248,227,163,.8)}
-.door.today::after{content:'✦';position:absolute;top:-10px;right:-6px;color:var(--gold);font-size:1.4rem;text-shadow:0 0 8px #fff;animation:twinkle 1.4s infinite}
+.door.opened{background:var(--glow);color:var(--warm);font-style:italic;text-shadow:none;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 18px rgba(227,150,40,.55),0 0 18px rgba(248,227,163,.8)}
+.door.today::after{content:'✦';position:absolute;top:-10px;right:-6px;color:var(--gold);font-size:1.4rem;font-style:normal;text-shadow:0 0 8px #fff;animation:twinkle 1.4s infinite}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.8)}}
 .door.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
 .overlay{position:fixed;inset:0;background:rgba(20,20,30,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .overlay.show{display:flex}
-.card{max-width:420px;width:100%;max-height:90dvh;overflow-y:auto;border-radius:18px;padding:26px 26px 28px;text-align:center;animation:pop .35s ease;
+.card{max-width:420px;width:100%;max-height:90dvh;overflow-y:auto;border-radius:18px;padding:28px 26px 28px;text-align:center;animation:pop .35s ease;
   background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .card .day{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;opacity:.85}
-.card .emoji{font-size:3.2rem;margin-top:4px;text-shadow:none}
-.card h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:2rem;margin:6px 0 12px}
+.card h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:2.1rem;line-height:1.15;margin:8px 0 14px}
+.card .rule{width:48px;height:1px;background:rgba(255,255,255,.7);margin:0 auto 14px}
 .card p{line-height:1.65;white-space:pre-line}
 .card img{max-width:100%;border-radius:12px;margin-top:14px}
 .card .sig{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem}
@@ -61,7 +61,7 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 <body>
 
 <header class="bar glass">
-  <h1>For My Gorgeous Girl</h1>
+  <h1>Noël à Paris</h1>
   <span id="countdown"></span>
 </header>
 
@@ -76,35 +76,35 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 
 <script>
 /* ======== EDIT THESE ======== */
-const FROM = "Heidi";
+const FROM = "Me";
 const YEAR = 2026;
-const TEST_MODE = true; // true = every door opens (for checking). Set back to false before sending!
+const TEST_MODE = false; // true = every door opens (for checking). Set back to false before sending!
 
 const DAYS = [
-  { emoji:"🎄", title:"Two firsts at once", message:"Our first Christmas season together, and the first door of a calendar I made just for you. I miss you already." },
-  { emoji:"☕", title:"Botanic Avenue voucher", message:"Good for one coffee run on Botanic Avenue.\nMy treat, your order, zero judgement on how complicated it is." },
-  { emoji:"🛰️", title:"We were orbiting", message:"Remember when I went through our Snapchat exports to see how many times we nearly crossed paths before August 15?\nI like to think the universe was just warming up." },
-  { emoji:"📊", title:"Priority tech support", message:"This door entitles you to unlimited priority support for any Excel reconciliation that dares to give you grief.\nResponse time: immediate.\nFee: one kiss." },
-  { emoji:"🌊", title:"Back to the west coast", message:"Close your eyes and picture standing out at the Cliffs of Moher.\nThat Galway weekend felt twice as long as it was, and I still wish it had been longer.", image:"" },
-  { emoji:"📵", title:"A life lesson, taught by you", message:"When the phone rings at 4:30 AM with nonsense:\nWi-Fi off. Back to sleep.\nIconic behaviour. Never change." },
-  { emoji:"💜", title:"Purple, again", message:"The purple flowers were never meant to be a one-off.\nThis is your official notice that more are coming." },
-  { emoji:"📹", title:"Charmera mission", message:"Today's job: film one tiny clip of your day and send it to me.\nBonus points for chaos." },
-  { emoji:"🎵", title:"For your headphones", message:"A song to tide you over until Paris.", link:"" },
-  { emoji:"📚", title:"For the hectic days", message:"Somewhere between lectures, site work and deadlines, take a breath.\nYou're doing brilliantly, and I'm so proud of you." },
-  { emoji:"🍿", title:"Long-distance date night", message:"Let's pick a film, press play at the same time tonight, and text through the whole thing.\nYou choose. I'll pretend to complain." },
-  { emoji:"🏙️", title:"What I miss about Belfast", message:"Late-night hangs after long days.\nFood runs around Town Square.\nWalking around town together.\nMostly just you, right there." },
-  { emoji:"👯", title:"Shout-out to your people", message:"Lucie Mae, Caoimhe and Aoife: thank you for sharing her with me.\nLaura, give them a hug from me today and tell them they have excellent taste in people." },
-  { emoji:"✨", title:"Out loud", message:"I love being yours out loud.\nWalking through town side by side, nights out at The Kremlin, all of it.\nThank you for standing beside me through every bit of nerves and noise." },
-  { emoji:"🎉", title:"Four months today", message:"August 15 → December 15.\nFour months of the easiest, most certain thing I've ever felt.\nHappy four months, Laura." },
-  { emoji:"🍕", title:"Dinner's on me", message:"Voucher for one dinner, your pick, my treat, next time we're together.\nNo expiry date." },
-  { emoji:"❓", title:"Question of the day", message:"If you could teleport back to one moment from our first four months, which one would you pick?\nText me. I want details." },
-  { emoji:"💪", title:"If today's a hard one", message:"Remember someone is very, very proud of you.\n(It's me. I'm the someone.)" },
-  { emoji:"🤗", title:"One hug, stored for later", message:"I can't give it to you right now, so I'm saving it up.\nWith interest. It's going to be a big one." },
-  { emoji:"🎶", title:"Another song", message:"Because one wasn't enough.", link:"" },
-  { emoji:"❄️", title:"Shortest day of the year", message:"Today has the least daylight of the whole year.\nGood thing you're bright enough to make up for it." },
-  { emoji:"🧦", title:"Cosy orders", message:"Tonight: fluffy socks, a hot drink, your favourite blanket.\nThat's an instruction, not a suggestion." },
-  { emoji:"🗼", title:"Something to look forward to", message:"Here's to (hopefully) Paris in April.\nGracie Abrams at the Accor Arena, you and me.\nStart planning outfits now." },
-  { emoji:"❤️", title:"The best 21.5 minutes", message:"If our first year together were squeezed into a single hour, by tonight we'd be about 21 and a half minutes in.\nBest 21.5 minutes of my life, and the hour has barely started.\nMerry Christmas, Laura." }
+  { title:"Two firsts at once", message:"Our first Christmas season together, and the first door of a calendar I coded from scratch just for you.\n(Yes, I'm a CS student. No, I will not stop being proud of this.)\nI miss you already." },
+  { title:"Botanic Avenue voucher", message:"Good for one coffee run on Botanic Avenue.\nMy treat, your order, zero judgement on how complicated it is." },
+  { title:"We were orbiting", message:"Remember when I went through our Snapchat exports to see how many times we nearly crossed paths before August 15?\nI like to think the universe was just warming up." },
+  { title:"Priority tech support", message:"This door entitles you to unlimited priority support for any Excel reconciliation that dares to give you grief.\nResponse time: immediate.\nFee: one kiss." },
+  { title:"Back to the west coast", message:"Close your eyes and picture standing out at the Cliffs of Moher.\nThat Galway weekend felt twice as long as it was, and I still wish it had been longer.", image:"" },
+  { title:"A life lesson, taught by you", message:"When the phone rings at 4:30 AM with nonsense:\nWi-Fi off. Back to sleep.\nIconic behaviour. Never change." },
+  { title:"Purple, again", message:"The purple flowers were never meant to be a one-off.\nThis is your official notice that more are coming." },
+  { title:"Charmera mission", message:"Today's job: film one tiny clip of your day and send it to me.\nBonus points for chaos." },
+  { title:"For your headphones", message:"A song to tide you over until Paris.", link:"" },
+  { title:"For the hectic days", message:"Somewhere between lectures, site work and deadlines, take a breath.\nYou're doing brilliantly, and I'm so proud of you." },
+  { title:"Long-distance date night", message:"Let's pick a film, press play at the same time tonight, and text through the whole thing.\nYou choose. I'll pretend to complain." },
+  { title:"What I miss about Belfast", message:"Late-night hangs after long days.\nFood runs around Town Square.\nWalking around town together.\nMostly just you, right there." },
+  { title:"Shout-out to your people", message:"Lucie Mae, Caoimhe and Aoife: thank you for sharing her with me.\nLaura, give them a hug from me today and tell them they have excellent taste in people." },
+  { title:"Out loud", message:"I love being yours out loud.\nWalking through town side by side, nights out at The Kremlin, all of it.\nThank you for standing beside me through every bit of nerves and noise." },
+  { title:"Four months today", message:"August 15 to December 15.\nFour months of the easiest, most certain thing I've ever felt.\nHappy four months, Laura." },
+  { title:"Dinner's on me", message:"Voucher for one dinner, your pick, my treat, next time we're together.\nNo expiry date." },
+  { title:"Question of the day", message:"If you could teleport back to one moment from our first four months, which one would you pick?\nText me. I want details." },
+  { title:"If today's a hard one", message:"Remember someone is very, very proud of you.\n(It's me. I'm the someone.)" },
+  { title:"One hug, stored for later", message:"I can't give it to you right now, so I'm saving it up.\nWith interest. It's going to be a big one." },
+  { title:"Another song", message:"Because one wasn't enough.", link:"" },
+  { title:"Shortest day of the year", message:"Today has the least daylight of the whole year.\nGood thing you're bright enough to make up for it." },
+  { title:"Cosy orders", message:"Tonight: fluffy socks, a hot drink, your favourite blanket.\nThat's an instruction, not a suggestion." },
+  { title:"Something to look forward to", message:"Here's to (hopefully) Paris in April.\nGracie Abrams at the Accor Arena, you and me.\nStart planning outfits now." },
+  { title:"The best 21.5 minutes", message:"If our first year together were squeezed into a single hour, by tonight we'd be about 21 and a half minutes in.\nBest 21.5 minutes of my life, and the hour has barely started.\nMerry Christmas, Laura." }
 ];
 /* ============================ */
 
@@ -125,15 +125,15 @@ function daysUntil(day){ return Math.round((unlockDate(day) - today()) / 8640000
 
 const xmas = daysUntil(25);
 document.getElementById('countdown').textContent =
-  xmas > 1 ? xmas + " days until Christmas" : xmas === 1 ? "Christmas is tomorrow!" : xmas === 0 ? "Joyeux Noël! 🎄" : "";
+  xmas > 1 ? xmas + " days until Christmas" : xmas === 1 ? "Christmas is tomorrow" : xmas === 0 ? "Joyeux Noël" : "";
 
 ORDER.forEach((day) => {
   const b = document.createElement('button');
   b.className = 'door';
+  b.textContent = day;
   if (!TEST_MODE && today().getTime() === unlockDate(day).getTime()) b.classList.add('today');
   if (!isUnlocked(day)) b.classList.add('locked');
-  if (opened.includes(day)) { b.classList.add('opened'); b.textContent = DAYS[day-1].emoji; }
-  else b.textContent = day;
+  if (opened.includes(day)) b.classList.add('opened');
   b.onclick = () => openDoor(day, b);
   grid.appendChild(b);
 });
@@ -142,19 +142,19 @@ function openDoor(day, btn){
   if (!isUnlocked(day)) {
     btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
     const n = daysUntil(day);
-    showToast(n === 1 ? "No peeking! This one opens tomorrow 👀" : "No peeking! " + n + " more days 👀");
+    showToast(n === 1 ? "No peeking, this one opens tomorrow" : "No peeking, " + n + " more days");
     return;
   }
   const d = DAYS[day-1];
-  let html = `<div class="day">December ${day}</div><div class="emoji">${d.emoji}</div><h2>${d.title}</h2><p>${d.message}</p>`;
+  let html = `<div class="day">December ${day}</div><h2>${d.title}</h2><div class="rule"></div><p>${d.message}</p>`;
   if (d.image) html += `<img src="${d.image}" alt="">`;
   html += `<div class="sig">— ${FROM}</div><div>`;
-  if (d.link) html += `<a class="btn alt" href="${d.link}" target="_blank" rel="noopener">Listen ▶</a>`;
+  if (d.link) html += `<a class="btn alt" href="${d.link}" target="_blank" rel="noopener">Listen</a>`;
   html += `<button class="btn" onclick="closeCard()">Close</button></div>`;
   card.innerHTML = html;
   overlay.classList.add('show');
   if (!opened.includes(day)) { opened.push(day); saveOpened(); }
-  btn.classList.add('opened'); btn.classList.remove('locked'); btn.textContent = d.emoji;
+  btn.classList.add('opened'); btn.classList.remove('locked');
 }
 function closeCard(){ overlay.classList.remove('show'); }
 overlay.onclick = e => { if (e.target === overlay) closeCard(); };
