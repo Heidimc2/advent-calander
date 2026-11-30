@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>For My Laura</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{ --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433; --warm:#8a5a1a; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{height:100vh;height:100dvh;display:flex;flex-direction:column;font-family:'Nunito',sans-serif;color:var(--ink);background:#f3ede3;
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;font-family:'Quicksand',sans-serif;color:var(--ink);background:#f3ede3;
   padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:url('background.jpg') center/cover no-repeat}
 
@@ -17,7 +17,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:url('backgr
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 18px rgba(30,25,60,.25);color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.6)}
 
 header.bar{flex:none;width:100%;max-width:600px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;padding:8px 18px;border-radius:14px}
-header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.1}
+header.bar h1{font-family:'Caveat',cursive;font-weight:700;font-size:2.1rem;line-height:1}
 #countdown{font-weight:700;font-size:.9rem}
 
 .stage{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
@@ -26,13 +26,18 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
   .grid{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);width:min(100cqw,150cqh);aspect-ratio:3/2}
 }
 
-.door{width:100%;height:100%;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,4.5cqh,2.2rem);font-weight:600;cursor:pointer;position:relative;
+.door{width:100%;height:100%;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Caveat',cursive;font-size:clamp(1.5rem,5.2cqh,2.5rem);font-weight:700;cursor:pointer;position:relative;
   background:rgba(255,255,255,.15);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),0 6px 14px rgba(30,25,60,.3);transition:transform .2s}
 .door:hover{transform:translateY(-3px)}
 .door.locked{opacity:.85}
-.door.opened{background:var(--glow);color:var(--warm);font-style:italic;text-shadow:none;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 18px rgba(227,150,40,.55),0 0 18px rgba(248,227,163,.8)}
-.door.today::after{content:'✦';position:absolute;top:-10px;right:-6px;color:var(--gold);font-size:1.4rem;font-style:normal;text-shadow:0 0 8px #fff;animation:twinkle 1.4s infinite}
+.door.opened {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  text-shadow: none;
+  box-shadow: inset 0 0 0 2px #ffffff, 0 0 18px rgba(255, 255, 255, 0.75);
+}
+.door.today::after{content:'✦';position:absolute;top:-10px;right:-6px;color:var(--gold);font-size:1.4rem;text-shadow:0 0 8px #fff;animation:twinkle 1.4s infinite}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.8)}}
 .door.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -42,12 +47,12 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 .card{max-width:420px;width:100%;max-height:90dvh;overflow-y:auto;border-radius:18px;padding:28px 26px 28px;text-align:center;animation:pop .35s ease;
   background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
-.card .day{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;opacity:.85}
-.card h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:2.1rem;line-height:1.15;margin:8px 0 14px}
+.card .day{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;opacity:.85;font-weight:700}
+.card h2{font-family:'Caveat',cursive;font-weight:700;font-size:2.5rem;line-height:1.1;margin:8px 0 14px}
 .card .rule{width:48px;height:1px;background:rgba(255,255,255,.7);margin:0 auto 14px}
-.card p{line-height:1.65;white-space:pre-line}
+.card p{line-height:1.65;white-space:pre-line;font-weight:500}
 .card img{max-width:100%;border-radius:12px;margin-top:14px}
-.card .sig{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem}
+.card .sig{margin-top:14px;font-family:'Caveat',cursive;font-weight:700;font-size:1.6rem}
 .btn{display:inline-block;margin-top:18px;border:none;background:rgba(255,255,255,.9);color:var(--ink);text-shadow:none;padding:10px 24px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;font-size:1rem}
 .btn.alt{background:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);margin-right:6px}
 
@@ -61,7 +66,7 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 <body>
 
 <header class="bar glass">
-  <h1>For my gorgeous girl</h1>
+  <h1>Merry Christmas Gorgeous</h1>
   <span id="countdown"></span>
 </header>
 
@@ -92,19 +97,19 @@ const DAYS = [
   { title: "Co-op mode", message: "I Love playing It Takes Two together even though I'm terrible at it, you carry, zero complaints." },
   { title: "My wee QS", message: "You measure everything to perfection except how much I actually love you. I'm so proud of you!" },
   { title: "Hold still", message: "I just want to squeeze you until you combust." },
-  { title: "Good company", message: "Shout-out to Lucie Mae, Caoimhe, Aoife and Enya for sharing you with me. I love you" },
+  { title: "Good company", message: "Shout-out to Lucie Mae, Caoimhe, Aoife, Enya and Lucie for sharing you with me. I love you" },
   { title: "Always fed", message: "I'm so Grateful for every dinner and every batch of brownies you make me." },
   { title: "Gentle soul", message: "Thank you for being so kind to me, it makes every day feel softer." },
   { title: "Good call", message: "Best right swipe I've ever made. Still glad I took the chance even if you didnt know i was from Armagh!" },
+  { title: "Question of the day", message: "If you could teleport back to one moment from our first four months, which one would you pick?\nText me. I want details." },
   { title: "Best teacher", message: "You're so good at cards thanksss for having the patience to teach me without laughing too hard." },
-  { title:"Question of the day", message:"If you could teleport back to one moment from our first four months, which one would you pick?\nText me. I want details." },
   { title: "Never missing", message: "You're always there for me and it never goes unnoticed. I'm Really lucky to have you." },
   { title: "Little clips", message: "Love capturing random little moments on TikTok with you, best no wifi activity ever." },
   { title: "Best view", message: "Nothing beats random nights like sitting in the passenger seat listening to you sing River." },
-  { title: "Run it back", message: "We need a bowling rematch asap. You got lucky last time." },
+  { title: "Longest night", message: "Officially the shortest day and longest night of the year—couldn't ask for better company for our night away." },
   { title: "Caffeine share", message: "I am so Grateful for every sip of Monster you share with me because i dont like coffee" },
   { title: "All of it", message: "I Hope you know how much I appreciate every silly, amazing, unforgettable moment we share." },
-  { title: "Late nights", message: "It Never gets old standing around looking at the moon and stars with you." }
+  { title: "Christmas Eve", message: "I honestly can't wait to see your face tomorrow when you open your presents. Happy Christmas Eve gorgeous." }
 ];
 /* ============================ */
 
