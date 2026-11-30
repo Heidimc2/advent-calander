@@ -2,25 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noël à Paris</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{ --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433; }
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;font-family:'Nunito',sans-serif;color:var(--ink);overflow-x:hidden;background:#cfc2e2}
-body::before{content:'';position:fixed;inset:0;z-index:-2;background:url('background.jpg') center top/cover no-repeat}
-body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(60,50,100,.18)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;font-family:'Nunito',sans-serif;color:var(--ink);background:#f3ede3;
+  padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url('background.jpg') center/cover no-repeat}
 
 .glass{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 18px rgba(30,25,60,.25);color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.6)}
 
-header.bar{width:calc(100% - 32px);max-width:568px;margin:20px auto 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 20px;border-radius:14px}
-header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.8rem;line-height:1.1}
-#countdown{font-weight:700;font-size:.95rem}
+header.bar{flex:none;width:100%;max-width:600px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;padding:8px 18px;border-radius:14px}
+header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.1}
+#countdown{font-weight:700;font-size:.9rem}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;max-width:600px;margin:0 auto;padding:6px 16px 60px}
-.door{aspect-ratio:1;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;cursor:pointer;position:relative;
+.stage{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:10px;width:min(100cqw,66.6cqh);aspect-ratio:2/3}
+@media (min-aspect-ratio:1/1){
+  .grid{grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);width:min(100cqw,150cqh);aspect-ratio:3/2}
+}
+
+.door{width:100%;height:100%;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,4.5cqh,2.2rem);font-weight:600;cursor:pointer;position:relative;
   background:rgba(255,255,255,.15);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),0 6px 14px rgba(30,25,60,.3);transition:transform .2s}
 .door:hover{transform:translateY(-3px)}
@@ -31,9 +37,9 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 .door.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-.overlay{position:fixed;inset:0;background:rgba(30,25,60,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.overlay{position:fixed;inset:0;background:rgba(20,20,30,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .overlay.show{display:flex}
-.card{max-width:420px;width:100%;max-height:90vh;overflow-y:auto;border-radius:18px;padding:26px 26px 28px;text-align:center;animation:pop .35s ease;
+.card{max-width:420px;width:100%;max-height:90dvh;overflow-y:auto;border-radius:18px;padding:26px 26px 28px;text-align:center;animation:pop .35s ease;
   background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .card .day{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;opacity:.85}
@@ -45,7 +51,7 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 .btn{display:inline-block;margin-top:18px;border:none;background:rgba(255,255,255,.9);color:var(--ink);text-shadow:none;padding:10px 24px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;font-size:1rem}
 .btn.alt{background:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);margin-right:6px}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;
+.toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;white-space:nowrap;
   background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 .toast.show{opacity:1}
 .flake{position:fixed;top:-12px;background:#fff;border-radius:50%;pointer-events:none;z-index:5;animation:fall linear forwards;box-shadow:0 0 6px rgba(255,255,255,.9)}
@@ -59,7 +65,9 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
   <span id="countdown"></span>
 </header>
 
-<div class="grid" id="grid"></div>
+<main class="stage">
+  <div class="grid" id="grid"></div>
+</main>
 
 <div class="overlay" id="overlay">
   <div class="card glass" id="card"></div>
