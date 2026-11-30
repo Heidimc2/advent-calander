@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Laura</title>
+<title>Noël à Paris</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#2f3d6b; --navy2:#3d4f86; --red:#b5333d; --sage:#5b7a5c;
-  --gold:#e3b94f; --cream:#fdf7ec; --cream2:#f3e8d4; --glow:#f8e3a3; --ink:#2b2433;
+  --navy:#2f3d6b; --red:#b5333d; --sage:#5b7a5c;
+  --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;font-family:'Nunito',sans-serif;color:var(--ink);overflow-x:hidden;background:#cfc2e2}
@@ -28,12 +28,12 @@ header p{margin-top:8px;color:#5a4f63}
 #countdown{margin-top:6px;font-weight:700;color:var(--red)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;max-width:600px;margin:0 auto;padding:6px 16px 60px}
-.door{aspect-ratio:1;border:none;border-radius:10px;
-  box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px rgba(227,185,79,.6),0 6px 14px rgba(30,25,60,.35);transition:transform .2s}
+.door{aspect-ratio:1;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;cursor:pointer;position:relative;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),inset 0 0 0 4px rgba(227,185,79,.6),0 6px 14px rgba(30,25,60,.3);transition:transform .2s}
 .door:hover{transform:translateY(-3px)}
-.c0{background:var(--navy)} .c1{background:var(--red)} .c2{background:var(--sage)}
-.door.locked{filter:saturate(.75) brightness(.92)}
-.door.opened{background:var(--glow);font-size:2rem;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 18px rgba(227,150,40,.55),0 0 18px rgba(248,227,163,.8)}
+.door.locked{opacity:.85}
+.door.opened{background:var(--glow);text-shadow:none;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 18px rgba(227,150,40,.55),0 0 18px rgba(248,227,163,.8)}
 .door.today::after{content:'✦';position:absolute;top:-10px;right:-6px;color:var(--gold);font-size:1.4rem;text-shadow:0 0 8px #fff;animation:twinkle 1.4s infinite}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.8)}}
 .door.shake{animation:shake .4s}
@@ -64,7 +64,7 @@ header p{margin-top:8px;color:#5a4f63}
 <header class="panel">
   <div class="awning"></div><div class="scallop"></div>
   <div class="inner">
-    <h1 id="title"></h1>
+    <h1>Noël à Paris</h1>
     <p>24 little doors, one for every day until Christmas</p>
     <p id="countdown"></p>
   </div>
@@ -79,7 +79,6 @@ header p{margin-top:8px;color:#5a4f63}
 
 <script>
 /* ======== EDIT THESE ======== */
-const HER_NAME = "Laura";
 const FROM = "Me";
 const YEAR = 2026;
 const TEST_MODE = false; // true = every door opens (for checking). Set back to false before sending!
@@ -117,7 +116,6 @@ const grid = document.getElementById('grid');
 const overlay = document.getElementById('overlay');
 const card = document.getElementById('card');
 const toast = document.getElementById('toast');
-document.getElementById('title').textContent = "For " + HER_NAME;
 
 let opened = [];
 try { opened = JSON.parse(localStorage.getItem('advent-opened') || '[]'); } catch(e) {}
@@ -132,9 +130,9 @@ const xmas = daysUntil(25);
 document.getElementById('countdown').textContent =
   xmas > 1 ? xmas + " days until Christmas" : xmas === 1 ? "Christmas is tomorrow!" : xmas === 0 ? "Joyeux Noël! 🎄" : "";
 
-ORDER.forEach((day, i) => {
+ORDER.forEach((day) => {
   const b = document.createElement('button');
-  b.className = 'door c' + (i % 3);
+  b.className = 'door';
   if (!TEST_MODE && today().getTime() === unlockDate(day).getTime()) b.classList.add('today');
   if (!isUnlocked(day)) b.classList.add('locked');
   if (opened.includes(day)) { b.classList.add('opened'); b.textContent = DAYS[day-1].emoji; }
