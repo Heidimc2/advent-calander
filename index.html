@@ -30,7 +30,7 @@ header p{margin-top:8px;color:#5a4f63}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;max-width:600px;margin:0 auto;padding:6px 16px 60px}
 .door{aspect-ratio:1;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;cursor:pointer;position:relative;
   background:rgba(255,255,255,.15);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),0 6px 14px rgba(30,25,60,.3);
+  box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),0 6px 14px rgba(30,25,60,.3);transition:transform .2s}
 .door:hover{transform:translateY(-3px)}
 .door.locked{opacity:.85}
 .door.opened{background:var(--glow);text-shadow:none;box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 18px rgba(227,150,40,.55),0 0 18px rgba(248,227,163,.8)}
@@ -55,7 +55,7 @@ box-shadow:inset 0 0 0 2px rgba(253,247,236,.85),0 6px 14px rgba(30,25,60,.3);
 
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--navy);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;box-shadow:0 6px 18px rgba(30,25,60,.3)}
 .toast.show{opacity:1}
-.flake{position:fixed;top:-12px;color:#fff;pointer-events:none;z-index:5;animation:fall linear forwards;text-shadow:0 0 4px rgba(255,255,255,.8)}
+.flake{position:fixed;top:-12px;background:#fff;border-radius:50%;pointer-events:none;z-index:5;animation:fall linear forwards;box-shadow:0 0 6px rgba(255,255,255,.9)}
 @keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
 </style>
 </head>
@@ -168,15 +168,17 @@ function showToast(msg){ toast.textContent = msg; toast.classList.add('show'); c
 
 setInterval(() => {
   const f = document.createElement('div');
-  f.className = 'flake'; f.textContent = '❄';
+  f.className = 'flake';
+  const size = 3 + Math.random()*5;
+  f.style.width = size + 'px';
+  f.style.height = size + 'px';
   f.style.left = Math.random()*100 + 'vw';
-  f.style.fontSize = (8 + Math.random()*12) + 'px';
-  f.style.opacity = .4 + Math.random()*.5;
+  f.style.opacity = .5 + Math.random()*.5;
   const dur = 7 + Math.random()*8;
   f.style.animationDuration = dur + 's';
   document.body.appendChild(f);
   setTimeout(() => f.remove(), dur*1000);
-}, 350);
+}, 300);
 </script>
 </body>
 </html>
