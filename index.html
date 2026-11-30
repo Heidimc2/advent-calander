@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Noël à Paris</title>
+<title>For My Laura</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{ --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433; --warm:#8a5a1a; }
@@ -61,7 +61,7 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 <body>
 
 <header class="bar glass">
-  <h1>Noël à Paris</h1>
+  <h1>For my gorgeous girl</h1>
   <span id="countdown"></span>
 </header>
 
@@ -76,35 +76,35 @@ header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weig
 
 <script>
 /* ======== EDIT THESE ======== */
-const FROM = "Me";
+const FROM = "Heidi";
 const YEAR = 2026;
 const TEST_MODE = true; // true = every door opens (for checking). Set back to false before sending!
 
 const DAYS = [
-  { title:"Two firsts at once", message:"Our first Christmas season together, and the first door of a calendar I coded from scratch just for you.\n(Yes, I'm a CS student. No, I will not stop being proud of this.)\nI miss you already." },
-  { title:"Botanic Avenue voucher", message:"Good for one coffee run on Botanic Avenue.\nMy treat, your order, zero judgement on how complicated it is." },
-  { title:"We were orbiting", message:"Remember when I went through our Snapchat exports to see how many times we nearly crossed paths before August 15?\nI like to think the universe was just warming up." },
-  { title:"Priority tech support", message:"This door entitles you to unlimited priority support for any Excel reconciliation that dares to give you grief.\nResponse time: immediate.\nFee: one kiss." },
-  { title:"Back to the west coast", message:"Close your eyes and picture standing out at the Cliffs of Moher.\nThat Galway weekend felt twice as long as it was, and I still wish it had been longer.", image:"" },
-  { title:"A life lesson, taught by you", message:"When the phone rings at 4:30 AM with nonsense:\nWi-Fi off. Back to sleep.\nIconic behaviour. Never change." },
-  { title:"Purple, again", message:"The purple flowers were never meant to be a one-off.\nThis is your official notice that more are coming." },
-  { title:"Charmera mission", message:"Today's job: film one tiny clip of your day and send it to me.\nBonus points for chaos." },
-  { title:"For your headphones", message:"A song to tide you over until Paris.", link:"" },
-  { title:"For the hectic days", message:"Somewhere between lectures, site work and deadlines, take a breath.\nYou're doing brilliantly, and I'm so proud of you." },
-  { title:"Long-distance date night", message:"Let's pick a film, press play at the same time tonight, and text through the whole thing.\nYou choose. I'll pretend to complain." },
-  { title:"What I miss about Belfast", message:"Late-night hangs after long days.\nFood runs around Town Square.\nWalking around town together.\nMostly just you, right there." },
-  { title:"Shout-out to your people", message:"Lucie Mae, Caoimhe and Aoife: thank you for sharing her with me.\nLaura, give them a hug from me today and tell them they have excellent taste in people." },
-  { title:"Out loud", message:"I love being yours out loud.\nWalking through town side by side, nights out at The Kremlin, all of it.\nThank you for standing beside me through every bit of nerves and noise." },
-  { title:"Four months today", message:"August 15 to December 15.\nFour months of the easiest, most certain thing I've ever felt.\nHappy four months, Laura." },
-  { title:"Dinner's on me", message:"Voucher for one dinner, your pick, my treat, next time we're together.\nNo expiry date." },
+  { title:"Start of something good", message:"24 days of small excuses to remind you how glad I am I met you Laura. I miss you already Gorgeous." },
+  { title: "That sound", message: "Your laugh is genuinely my favourite sound. Keep doing it." },
+  { title: "My safe place", message: "My safe place. You make everything feel a little lighter." },
+  { title: "Always making room", message: "Thank you for always making time for me, no matter how busy things get." },
+  { title: "Leaving summer behind", message: "Those late-summer weeks before uni started back were where everything really locked in.\nEven both of us with long shifts, you quickly became my favourite part of every single week." },
+  { title: "Charmera mission", message: "Today’s job, grab the Kodak Charmera and film one tiny, candid clip of your day for me." },
+  { title: "How it shifted", message: "You have no idea how much better the second half of this year got because of you." },
+  { title: "Actually breathtaking", message: "Every time I see you I still get a little stuck on how gorgeous you are." },
+  { title: "Co-op mode", message: "I Love playing It Takes Two together even though I'm terrible at it, you carry, zero complaints." },
+  { title: "My wee QS", message: "You measure everything to perfection except how much I actually love you. I'm so proud of you!" },
+  { title: "Hold still", message: "I just want to squeeze you until you combust." },
+  { title: "Good company", message: "Shout-out to Lucie Mae, Caoimhe, Aoife and Enya for sharing you with me. I love you" },
+  { title: "Always fed", message: "I'm so Grateful for every dinner and every batch of brownies you make me." },
+  { title: "Gentle soul", message: "Thank you for being so kind to me, it makes every day feel softer." },
+  { title: "Good call", message: "Best right swipe I've ever made. Still glad I took the chance even if you didnt know i was from Armagh!" },
+  { title: "Best teacher", message: "You're so good at cards thanksss for having the patience to teach me without laughing too hard." },
   { title:"Question of the day", message:"If you could teleport back to one moment from our first four months, which one would you pick?\nText me. I want details." },
-  { title:"If today's a hard one", message:"Remember someone is very, very proud of you.\n(It's me. I'm the someone.)" },
-  { title:"One hug, stored for later", message:"I can't give it to you right now, so I'm saving it up.\nWith interest. It's going to be a big one." },
-  { title:"Another song", message:"Because one wasn't enough.", link:"" },
-  { title:"Shortest day of the year", message:"Today has the least daylight of the whole year.\nGood thing you're bright enough to make up for it." },
-  { title:"Cosy orders", message:"Tonight: fluffy socks, a hot drink, your favourite blanket.\nThat's an instruction, not a suggestion." },
-  { title:"Something to look forward to", message:"Here's to (hopefully) Paris in April.\nGracie Abrams at the Accor Arena, you and me.\nStart planning outfits now." },
-  { title:"The best 21.5 minutes", message:"If our first year together were squeezed into a single hour, by tonight we'd be about 21 and a half minutes in.\nBest 21.5 minutes of my life, and the hour has barely started.\nMerry Christmas, Laura." }
+  { title: "Never missing", message: "You're always there for me and it never goes unnoticed. I'm Really lucky to have you." },
+  { title: "Little clips", message: "Love capturing random little moments on TikTok with you, best no wifi activity ever." },
+  { title: "Best view", message: "Nothing beats random nights like sitting in the passenger seat listening to you sing River." },
+  { title: "Run it back", message: "We need a bowling rematch asap. You got lucky last time." },
+  { title: "Caffeine share", message: "I am so Grateful for every sip of Monster you share with me because i dont like coffee" },
+  { title: "All of it", message: "I Hope you know how much I appreciate every silly, amazing, unforgettable moment we share." },
+  { title: "Late nights", message: "It Never gets old standing around looking at the moon and stars with you." }
 ];
 /* ============================ */
 
@@ -125,7 +125,7 @@ function daysUntil(day){ return Math.round((unlockDate(day) - today()) / 8640000
 
 const xmas = daysUntil(25);
 document.getElementById('countdown').textContent =
-  xmas > 1 ? xmas + " days until Christmas" : xmas === 1 ? "Christmas is tomorrow" : xmas === 0 ? "Joyeux Noël" : "";
+  xmas > 1 ? xmas + " days until Christmas" : xmas === 1 ? "Christmas is tomorrow" : xmas === 0 ? "MY Gorgeous Girl" : "";
 
 ORDER.forEach((day) => {
   const b = document.createElement('button');
@@ -142,7 +142,7 @@ function openDoor(day, btn){
   if (!isUnlocked(day)) {
     btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
     const n = daysUntil(day);
-    showToast(n === 1 ? "No peeking, this one opens tomorrow" : "No peeking, " + n + " more days");
+    showToast(n === 1 ? "No peeking nosey parker, this one opens tomorrow" : "No peeking nosy parker, " + n + " more days");
     return;
   }
   const d = DAYS[day-1];
