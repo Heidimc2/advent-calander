@@ -6,26 +6,18 @@
 <title>Noël à Paris</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#2f3d6b; --red:#b5333d; --sage:#5b7a5c;
-  --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433;
-}
+:root{ --gold:#e3b94f; --cream:#fdf7ec; --glow:#f8e3a3; --ink:#2b2433; }
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;font-family:'Nunito',sans-serif;color:var(--ink);overflow-x:hidden;background:#cfc2e2}
 body::before{content:'';position:fixed;inset:0;z-index:-2;background:url('background.jpg') center top/cover no-repeat}
 body::after{content:'';position:fixed;inset:0;z-index:-1;background:rgba(60,50,100,.18)}
 
-.panel{background:rgba(253,247,236,.92);border-radius:18px;max-width:600px;margin:0 auto;overflow:hidden;box-shadow:0 10px 30px rgba(40,30,70,.25)}
-.awning{height:26px;background:repeating-linear-gradient(90deg,var(--red) 0 24px,var(--cream) 24px 48px)}
-.awning + .scallop{height:12px;background:
-  radial-gradient(circle at 12px 0,var(--red) 11px,transparent 12px) 0 0/48px 12px repeat-x,
-  radial-gradient(circle at 12px 0,#efe4cf 11px,transparent 12px) 24px 0/48px 12px repeat-x}
+.glass{background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 18px rgba(30,25,60,.25);color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.6)}
 
-header{margin:28px 16px 18px}
-header .inner{text-align:center;padding:14px 20px 22px}
-h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(2.4rem,8vw,3.6rem);color:var(--navy);line-height:1}
-header p{margin-top:8px;color:#5a4f63}
-#countdown{margin-top:6px;font-weight:700;color:var(--red)}
+header.bar{width:calc(100% - 32px);max-width:568px;margin:20px auto 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 20px;border-radius:14px}
+header.bar h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.8rem;line-height:1.1}
+#countdown{font-weight:700;font-size:.95rem}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px;max-width:600px;margin:0 auto;padding:6px 16px 60px}
 .door{aspect-ratio:1;border:none;border-radius:10px;color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.7);font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;cursor:pointer;position:relative;
@@ -39,21 +31,22 @@ header p{margin-top:8px;color:#5a4f63}
 .door.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-.overlay{position:fixed;inset:0;background:rgba(40,30,70,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.overlay{position:fixed;inset:0;background:rgba(30,25,60,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .overlay.show{display:flex}
-.card{max-width:420px;width:100%;max-height:90vh;overflow-y:auto;animation:pop .35s ease}
+.card{max-width:420px;width:100%;max-height:90vh;overflow-y:auto;border-radius:18px;padding:26px 26px 28px;text-align:center;animation:pop .35s ease;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
-.card .body{padding:18px 26px 26px;text-align:center}
-.card .day{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;color:#7d7088}
-.card .emoji{font-size:3.2rem;margin-top:4px}
-.card h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.9rem;color:var(--navy);margin:6px 0 12px}
+.card .day{text-transform:uppercase;letter-spacing:3px;font-size:.78rem;opacity:.85}
+.card .emoji{font-size:3.2rem;margin-top:4px;text-shadow:none}
+.card h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:2rem;margin:6px 0 12px}
 .card p{line-height:1.65;white-space:pre-line}
 .card img{max-width:100%;border-radius:12px;margin-top:14px}
-.card .sig{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:var(--red)}
-.btn{display:inline-block;margin-top:16px;border:none;background:var(--navy);color:var(--cream);padding:10px 22px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;font-size:1rem}
-.btn.alt{background:var(--red);margin-right:6px}
+.card .sig{margin-top:14px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem}
+.btn{display:inline-block;margin-top:18px;border:none;background:rgba(255,255,255,.9);color:var(--ink);text-shadow:none;padding:10px 24px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;font-size:1rem}
+.btn.alt{background:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);margin-right:6px}
 
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--navy);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;box-shadow:0 6px 18px rgba(30,25,60,.3)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;text-align:center;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;text-shadow:0 1px 4px rgba(30,25,60,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 .toast.show{opacity:1}
 .flake{position:fixed;top:-12px;background:#fff;border-radius:50%;pointer-events:none;z-index:5;animation:fall linear forwards;box-shadow:0 0 6px rgba(255,255,255,.9)}
 @keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
@@ -61,19 +54,15 @@ header p{margin-top:8px;color:#5a4f63}
 </head>
 <body>
 
-<header class="panel">
-  <div class="awning"></div><div class="scallop"></div>
-  <div class="inner">
-    <h1>Noël à Paris</h1>
-    <p>24 little doors, one for every day until Christmas</p>
-    <p id="countdown"></p>
-  </div>
+<header class="bar glass">
+  <h1>Noël à Paris</h1>
+  <span id="countdown"></span>
 </header>
 
 <div class="grid" id="grid"></div>
 
 <div class="overlay" id="overlay">
-  <div class="card panel" id="card"></div>
+  <div class="card glass" id="card"></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -149,12 +138,11 @@ function openDoor(day, btn){
     return;
   }
   const d = DAYS[day-1];
-  let html = `<div class="awning"></div><div class="scallop"></div><div class="body">
-    <div class="day">December ${day}</div><div class="emoji">${d.emoji}</div><h2>${d.title}</h2><p>${d.message}</p>`;
+  let html = `<div class="day">December ${day}</div><div class="emoji">${d.emoji}</div><h2>${d.title}</h2><p>${d.message}</p>`;
   if (d.image) html += `<img src="${d.image}" alt="">`;
   html += `<div class="sig">— ${FROM}</div><div>`;
   if (d.link) html += `<a class="btn alt" href="${d.link}" target="_blank" rel="noopener">Listen ▶</a>`;
-  html += `<button class="btn" onclick="closeCard()">Close</button></div></div>`;
+  html += `<button class="btn" onclick="closeCard()">Close</button></div>`;
   card.innerHTML = html;
   overlay.classList.add('show');
   if (!opened.includes(day)) { opened.push(day); saveOpened(); }
